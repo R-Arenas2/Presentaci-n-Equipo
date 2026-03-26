@@ -13,6 +13,7 @@
     
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -48,15 +49,49 @@
             width: 8px;
         }
         ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .dark ::-webkit-scrollbar-track {
             background: #0f172a;
         }
         ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
             background: #334155;
             border-radius: 4px;
         }
     </style>
+
+    <script>
+        // Configuración de tema oscuro/claro interactivo
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else if (localStorage.theme === 'light') {
+            document.documentElement.classList.remove('dark');
+        } else {
+            // Activar por defecto el modo oscuro para mantener el diseño original inicial
+            document.documentElement.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            document.documentElement.classList.toggle('dark');
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'dark';
+            } else {
+                localStorage.theme = 'light';
+            }
+        }
+    </script>
 </head>
-<body class="bg-slate-900 text-white min-h-screen relative overflow-x-hidden font-sans selection:bg-brand-pink selection:text-white">
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white min-h-screen relative overflow-x-hidden font-sans selection:bg-brand-pink selection:text-white transition-colors duration-300">
+
+    <!-- Botón Flotante para cambiar de tema -->
+    <button onclick="toggleTheme()" class="fixed top-4 right-4 z-50 p-3 rounded-full bg-black/5 dark:bg-white/10 backdrop-blur-md border border-black/10 dark:border-white/10 text-slate-800 dark:text-white hover:scale-110 transition-transform shadow-lg">
+        <i class="ph ph-sun text-2xl hidden dark:block"></i>
+        <i class="ph ph-moon text-2xl block dark:hidden"></i>
+    </button>
 
     <!-- Elementos de fondo decorativos -->
     <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
@@ -69,14 +104,14 @@
         
         <!-- Encabezado del Grupo -->
         <header class="text-center mb-20 max-w-3xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6 text-brand-cyan text-sm font-semibold tracking-widest uppercase">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 backdrop-blur-md mb-6 text-brand-purple dark:text-brand-cyan text-sm font-semibold tracking-widest uppercase transition-colors">
                 <i class="ph ph-rocket-launch text-lg"></i>
                 <span>Escuadrón de Innovación</span>
             </div>
             <h1 class="text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
                 Equipo <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-pink">Quantum Desing</span>
             </h1>
-            <p class="text-slate-300 text-lg md:text-xl leading-relaxed">
+            <p class="text-slate-600 dark:text-slate-300 text-lg md:text-xl leading-relaxed transition-colors">
                 Un equipo multidisciplinario dedicado a transformar ideas abstractas en realidades tecnológicas impactantes. Combinamos diseño, código y estrategia para redefinir el futuro.
             </p>
         </header>
@@ -88,70 +123,70 @@
             <div class="hidden lg:block absolute top-1/2 left-10 right-10 h-0.5 bg-gradient-to-r from-brand-cyan via-brand-purple to-brand-pink opacity-20 -z-10 translate-y-8"></div>
 
             <!-- Persona 1: Directora Creativa -->
-            <article class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.3)] animate-float">
+            <article class="bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/80 dark:hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.3)] animate-float">
                 <div class="w-32 h-32 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-brand-cyan to-brand-purple">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alexander&backgroundColor=c0aede" alt="Foto de Alexander" class="w-full h-full object-cover rounded-full bg-slate-800">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alexander&backgroundColor=c0aede" alt="Foto de Alexander" class="w-full h-full object-cover rounded-full bg-slate-200 dark:bg-slate-800">
                 </div>
-                <h2 class="text-xl font-bold mb-1">Alexander Andrade Challanca</h2>
-                <h3 class="text-brand-cyan font-semibold text-sm tracking-wider uppercase mb-4">Director Creativo</h3>
-                <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
-                    Experto en crear interfaces estéticas e intuitivas. Alexander transforma conceptos complejos en diseños visuales limpios y funcionales que elevan la experiencia del usuario a otro nivel.
+                <h2 class="text-xl font-bold mb-1">🇵🇪 Alexander Andrade Challanca</h2>
+                <h3 class="text-brand-purple dark:text-brand-cyan font-semibold text-sm tracking-wider uppercase mb-4 transition-colors">Director Creativo</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow leading-relaxed font-medium italic transition-colors">
+                    "Si funciona, no lo toques. Si no funciona, ponle más sombras y redondea los bordes."
                 </p>
-                <div class="w-full pt-6 border-t border-white/10 flex flex-wrap justify-center gap-2 mt-auto">
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">UI/UX</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Figma</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Branding</span>
+                <div class="w-full pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap justify-center gap-2 mt-auto transition-colors">
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">UI/UX</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Figma</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Branding</span>
                 </div>
             </article>
 
             <!-- Persona 2: Desarrollador Principal (Escalonado hacia abajo en desktop) -->
-            <article class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)] lg:translate-y-16 animate-float delay-1">
+            <article class="bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/80 dark:hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.3)] lg:translate-y-16 animate-float delay-1">
                 <div class="w-32 h-32 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-brand-purple to-brand-pink">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alvaro&backgroundColor=b6e3f4" alt="Foto de Alvaro" class="w-full h-full object-cover rounded-full bg-slate-800">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Alvaro&backgroundColor=b6e3f4" alt="Foto de Alvaro" class="w-full h-full object-cover rounded-full bg-slate-200 dark:bg-slate-800">
                 </div>
-                <h2 class="text-xl font-bold mb-1">Alvaro Alexis Huillca Huamantalla</h2>
-                <h3 class="text-brand-purple font-semibold text-sm tracking-wider uppercase mb-4">Desarrollador Lead</h3>
-                <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
-                    Arquitecto de sistemas robustos y eficientes. Alvaro domina la lógica del lado del servidor, asegurando que cada plataforma sea rápida, segura y altamente escalable desde sus cimientos.
+                <h2 class="text-xl font-bold mb-1">🇲🇽 Alvaro Alexis Huillca Huamantalla</h2>
+                <h3 class="text-brand-pink dark:text-brand-purple font-semibold text-sm tracking-wider uppercase mb-4 transition-colors">Desarrollador Lead</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow leading-relaxed font-medium italic transition-colors">
+                    "Te juro que en mi máquina sí compilaba a la primera."
                 </p>
-                <div class="w-full pt-6 border-t border-white/10 flex flex-wrap justify-center gap-2 mt-auto">
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">React</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Node.js</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Python</span>
+                <div class="w-full pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap justify-center gap-2 mt-auto transition-colors">
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">React</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Node.js</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Python</span>
                 </div>
             </article>
 
             <!-- Persona 3: Estratega de Marketing -->
-            <article class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(236,72,153,0.3)] animate-float delay-2">
+            <article class="bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/80 dark:hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(236,72,153,0.3)] animate-float delay-2">
                 <div class="w-32 h-32 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-brand-pink to-brand-cyan">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rodrigo&backgroundColor=ffdfbf" alt="Foto de Rodrigo" class="w-full h-full object-cover rounded-full bg-slate-800">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Rodrigo&backgroundColor=ffdfbf" alt="Foto de Rodrigo" class="w-full h-full object-cover rounded-full bg-slate-200 dark:bg-slate-800">
                 </div>
-                <h2 class="text-xl font-bold mb-1">Rodrigo Sly Arenas Villavicencio</h2>
-                <h3 class="text-brand-pink font-semibold text-sm tracking-wider uppercase mb-4">Product Manager</h3>
-                <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
-                    Con una visión analítica y creativa, Rodrigo lidera la dirección de los proyectos, asegurando que cada producto tecnológico no solo funcione perfecto, sino que también triunfe en el mercado.
+                <h2 class="text-xl font-bold mb-1">🇻🇪 Rodrigo Sly Arenas Villavicencio</h2>
+                <h3 class="text-brand-cyan dark:text-brand-pink font-semibold text-sm tracking-wider uppercase mb-4 transition-colors">Product Manager</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow leading-relaxed font-bold italic text-lg transition-colors">
+                    "Rappi"
                 </p>
-                <div class="w-full pt-6 border-t border-white/10 flex flex-wrap justify-center gap-2 mt-auto">
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Estrategia</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Agile</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Marketing</span>
+                <div class="w-full pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap justify-center gap-2 mt-auto transition-colors">
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Estrategia</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Agile</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Marketing</span>
                 </div>
             </article>
 
             <!-- Persona 4: Científico de Datos (Escalonado hacia abajo en desktop) -->
-            <article class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.3)] lg:translate-y-16 animate-float delay-3">
+            <article class="bg-white/50 dark:bg-white/5 backdrop-blur-xl border border-black/10 dark:border-white/10 rounded-[2rem] p-8 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:bg-white/80 dark:hover:bg-white/10 hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.3)] lg:translate-y-16 animate-float delay-3">
                 <div class="w-32 h-32 mb-6 rounded-full p-1.5 bg-gradient-to-tr from-brand-cyan to-brand-purple">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Isai&backgroundColor=d1d4f9" alt="Foto de Isai" class="w-full h-full object-cover rounded-full bg-slate-800">
+                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Isai&backgroundColor=d1d4f9" alt="Foto de Isai" class="w-full h-full object-cover rounded-full bg-slate-200 dark:bg-slate-800">
                 </div>
-                <h2 class="text-xl font-bold mb-1">Isai David Huisa Tapia</h2>
-                <h3 class="text-brand-cyan font-semibold text-sm tracking-wider uppercase mb-4">Científico de Datos</h3>
-                <p class="text-slate-400 text-sm mb-6 flex-grow leading-relaxed">
-                    Especialista en dar sentido a los números. Isai analiza los datos para encontrar patrones ocultos y generar insights accionables que potencian nuestras soluciones tecnológicas.
+                <h2 class="text-xl font-bold mb-1">🇨🇴 Isai David Huisa Tapia</h2>
+                <h3 class="text-brand-purple dark:text-brand-cyan font-semibold text-sm tracking-wider uppercase mb-4 transition-colors">Científico de Datos</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 flex-grow leading-relaxed font-medium italic transition-colors">
+                    "El 90% de mi trabajo es limpiar los Excels rotos que me mandan."
                 </p>
-                <div class="w-full pt-6 border-t border-white/10 flex flex-wrap justify-center gap-2 mt-auto">
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Big Data</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Machine Learning</span>
-                    <span class="text-xs px-3 py-1 bg-white/5 border border-white/10 rounded-full text-slate-300">Python</span>
+                <div class="w-full pt-6 border-t border-black/10 dark:border-white/10 flex flex-wrap justify-center gap-2 mt-auto transition-colors">
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Big Data</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Machine Learning</span>
+                    <span class="text-xs px-3 py-1 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-full text-slate-700 dark:text-slate-300 transition-colors">Python</span>
                 </div>
             </article>
 
